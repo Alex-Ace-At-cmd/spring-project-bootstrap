@@ -8,23 +8,80 @@
 </head>
 
 <body>
-<div class="container">
-    <div sec:authorize="isAuthenticated()" class="d-flex flex-row-reverse pb-3 mb-4">
-        <div class="p-2 pb-3 mb-4">
-            <span>
-                User:
-                <b><span sec:authentication="name"></span></b>
-            </span>
-        <form th:action="@{/logout}"
-              method="post"
-              style="display:inline; margin-left:10px">
-            <input type="hidden" name="${_csrf.parameterName}"/>
-            <button type="submit" class="btn-subtle theme-accent">Logout</button>
-        </form>
-        </div>
-    </div>
+<div class="container-fluid">
+    <div class="row">
+
+
+        <aside class="col-2 bg-light min-vh-100" >
+
+            <div class="nav nav-pills flex-column">
+
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/admin}"
+                   class="nav-link active">
+                    Admin
+                </a>
+
+                <a sec:authorize="hasAnyRole('USER')"
+                   th:href="@{/user}"
+                   class="nav-link">
+                    User
+                </a>
+
+            </div>
+
+        </aside>
+        <main class="col-10">
+            <nav class="navbar navbar-light bg-light" >
+                <div class="container-fluid">
+                    <a class="navbar-brand">
+                        Navbar
+                    </a>
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+
+                        <a th:href="@{/user/profile}" class="nav-link">
+                            <b>
+                                <span sec:authentication="name" class="btn-outline theme-accent"></span>
+                            </b>
+                        </a>
+
+
+
+                        <form th:action="@{/logout}"
+                              method="post"
+                              style="display:inline;">
+                            <input type="hidden" name="${_csrf.parameterName}" />
+                            <button type="submit" class="btn-subtle theme-accent">Logout</button>
+                        </form>
+
+                    </div>
+                </div>
+            </nav>
 
 <h1>User</h1>
+
+    <ul class="nav nav-tabs">
+
+        <li class="nav-item">
+            <a class="nav-link" th:href="@{/movies}">
+                Movies
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" th:href="@{/movies/new}">
+                Add movie
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link active" href="#">
+                User
+            </a>
+        </li>
+
+    </ul>
 
 <table class="table table-striped">
     <thead>
@@ -60,5 +117,7 @@
 <a th:href="@{/movies}" sec:authorize="hasRole('ADMIN')" class="btn-outline theme-accent">
     Go back
 </a>
+        </main>
+    </div>
 </div>
 </body>
