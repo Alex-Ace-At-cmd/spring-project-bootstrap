@@ -155,14 +155,14 @@ public class MovieController {
         return "editUser";
     }
 
-    @PostMapping("/admin/users/edit/{id}")
-    public String updateUser(@PathVariable Long id, @Valid  @ModelAttribute("editUser") User form,
+    @PostMapping("/admin/users/edit/")
+    public String updateUser(@Valid  @ModelAttribute("editUser") User form,
                               BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("allRoles", roleService.findAll());
             return "editUser";
         }
-        userDetailsService.updateUser(id, form);
+        userDetailsService.updateUser(form.getId(), form);
         return "redirect:/admin/users";
     }
 }

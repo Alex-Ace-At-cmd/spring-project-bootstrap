@@ -3,8 +3,9 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
 <head>
     <title>Add movies</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 
 <body>
@@ -12,6 +13,31 @@
 <div class="container-fluid">
         <div class="row">
 
+            <nav class="navbar navbar-light bg-light" >
+                <div class="container-fluid">
+                    <a class="navbar-brand">
+                        Navbar
+                    </a>
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+
+                        <a th:href="@{/user/profile}" class="nav-link">
+                            <b>
+                                <span sec:authentication="name" class="btn-outline theme-accent"></span>
+                            </b>
+                        </a>
+
+
+
+                        <form th:action="@{/logout}"
+                              method="post"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-info">Logout</button>
+                        </form>
+
+                    </div>
+                </div>
+            </nav>
 
             <aside class="col-2 bg-light min-vh-100" >
 
@@ -19,13 +45,13 @@
 
                     <a sec:authorize="hasRole('ADMIN')"
                        th:href="@{/admin}"
-                       class="nav-link active">
+                       class="nav-link">
                         Admin
                     </a>
 
                     <a sec:authorize="hasAnyRole('USER')"
                        th:href="@{/user}"
-                       class="nav-link">
+                       class="nav-link active">
                         User
                     </a>
 
@@ -33,32 +59,7 @@
 
             </aside>
             <main class="col-10">
-                <nav class="navbar navbar-light bg-light" >
-                    <div class="container-fluid">
-                        <a class="navbar-brand">
-                            Navbar
-                        </a>
-                        <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
 
-
-                            <a th:href="@{/user/profile}" class="nav-link">
-                                <b>
-                                    <span sec:authentication="name" class="btn-outline theme-accent"></span>
-                                </b>
-                            </a>
-
-
-
-                            <form th:action="@{/logout}"
-                                  method="post"
-                                  style="display:inline;">
-                                <input type="hidden" name="${_csrf.parameterName}" />
-                                <button type="submit" class="btn-subtle theme-accent">Logout</button>
-                            </form>
-
-                        </div>
-                    </div>
-                </nav>
     <h1>Add new movies</h1>
 
     <ul class="nav nav-tabs">
@@ -83,7 +84,7 @@
 
     </ul>
 
-    <form th:action="@{/movies/add}" th:object="${newMovie}" method="post" class="mt-10">
+    <form th:action="@{/movies/add}" th:object="${newMovie}" method="post" class="mt-5">
         <label>Name</label>
         <input type="text" th:field="*{name}" placeholder="Name">
         <br><br>
@@ -108,10 +109,10 @@
               style="color:red"></span>
         <br><br>
 
-        <a th:href="@{/movies}" class="btn-outline theme-accent">
+        <a th:href="@{/movies}" class="btn btn-outline-info">
             Go back
         </a>
-        <button type="submit" class="theme-accent btn-solid btn-styled">Add</button>
+        <button type="submit" class="btn btn-info">Add</button>
 
 
     </form>

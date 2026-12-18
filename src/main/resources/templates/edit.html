@@ -3,59 +3,71 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
 <head>
     <title>Edit movie</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 
 <body>
 <div class="container">
-    <div sec:authorize="isAuthenticated()" class="d-flex flex-row-reverse pb-3 mb-4">
-        <div class="p-2 pb-3 mb-4">
-            <span>
-                User:
-                <b><span sec:authentication="name"></span></b>
-            </span>
 
-        <form th:action="@{/logout}"
-              method="post"
-              style="display:inline; margin-left:10px">
-            <input type="hidden" name="${_csrf.parameterName}"/>
-            <button type="submit" class="btn-subtle theme-accent">Logout</button>
-        </form>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Launch demo modal
+    </button>
+
+    <div class="modal" id="exampleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit movie</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form th:action="@{/movies/edit}" th:object="${editMovie}" method="post">
+                        <label>Name</label>
+                        <input type="text" th:field="*{name}" placeholder="Name">
+                        <br><br>
+                        <span th:if="${#fields.hasErrors('name')}"
+                              th:errors="*{name}"
+                              style="color:red"></span>
+                        <br><br>
+
+                        <label>Year</label>
+                        <input type="number" th:field="*{year}" placeholder="Year">
+                        <br><br>
+                        <span th:if="${#fields.hasErrors('year')}"
+                              th:errors="*{year}"
+                              style="color:red"></span>
+                        <br><br>
+
+                        <label>Director</label>
+                        <input type="text" th:field="*{director}" placeholder="Director">
+                        <br><br>
+                        <span th:if="${#fields.hasErrors('director')}"
+                              th:errors="*{director}"
+                              style="color:red"></span>
+                        <br><br>
+
+                        <input type="hidden" th:field="*{id}">
+                        <a th:href="@{/movies}" class="btn btn-outline-info">
+                            Go back
+                        </a>
+                        <button type="submit" class="btn btn-info">Edit</button>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
         </div>
     </div>
-    <h1>Edit movie</h1>
-    <form th:action="@{/movies/edit}" th:object="${editMovie}" method="post">
-        <label>Name</label>
-        <input type="text" th:field="*{name}" placeholder="Name">
-        <br><br>
-        <span th:if="${#fields.hasErrors('name')}"
-              th:errors="*{name}"
-              style="color:red"></span>
-        <br><br>
 
-        <label>Year</label>
-        <input type="number" th:field="*{year}" placeholder="Year">
-        <br><br>
-        <span th:if="${#fields.hasErrors('year')}"
-              th:errors="*{year}"
-              style="color:red"></span>
-        <br><br>
 
-        <label>Director</label>
-        <input type="text" th:field="*{director}" placeholder="Director">
-        <br><br>
-        <span th:if="${#fields.hasErrors('director')}"
-              th:errors="*{director}"
-              style="color:red"></span>
-        <br><br>
 
-        <input type="hidden" th:field="*{id}">
-        <a th:href="@{/movies}" class="btn-outline theme-accent">
-            Go back
-        </a>
-        <button type="submit" class="theme-accent btn-solid btn-styled">Edit</button>
-
-    </form>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
 </body>

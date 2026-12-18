@@ -3,8 +3,9 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
 <head>
     <title>Edit user</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 
 <body>
@@ -20,7 +21,7 @@
               method="post"
               style="display:inline; margin-left:10px">
             <input type="hidden" name="${_csrf.parameterName}"/>
-            <button type="submit" class="btn-subtle theme-accent">Logout</button>
+            <button type="submit" class="btn btn-info">Logout</button>
         </form>
         </div>
     </div>
@@ -64,10 +65,10 @@
         </div>
     </div>
 
-    <a th:href="@{/admin/users}" class="btn-outline theme-accent">
+    <a th:href="@{/admin/users}" class="btn btn-outline-info">
         Go back
     </a>
-    <button type="submit" class="btn-solid theme-accent">Edit</button>
+    <button type="submit" class="btn btn-info">Edit</button>
 
 </form>
 </div>
