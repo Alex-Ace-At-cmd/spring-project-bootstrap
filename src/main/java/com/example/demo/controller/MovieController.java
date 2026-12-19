@@ -77,14 +77,14 @@ public class MovieController {
     public String editMovie(@PathVariable("id") Long id, Model model) {
         Movie movie = movieService.getMovie(id);
         model.addAttribute("editMovie", movie);
-        return "edit";
+        return "movies";
     }
 
     @PostMapping("/movies/edit")
     public String updateMovie(@Valid @ModelAttribute("editMovie") Movie movies,
                               BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
-            return "edit";
+            return "movies";
         }
         movieService.updateMovie(movies);
         return "redirect:/movies";
@@ -153,7 +153,7 @@ public class MovieController {
         );
         model.addAttribute("editUser", form);
         model.addAttribute("allRoles", roleService.findAll());
-        return "editUser";
+        return "users";
     }
 
     @PostMapping("/admin/users/edit")
@@ -161,10 +161,10 @@ public class MovieController {
                               BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("allRoles", roleService.findAll());
-            return "editUser";
+            return "users";
         }
         userDetailsService.updateUser(form.getId(), form);
-        return "redirect:/admin/users";
+        return "redirect:/user";
     }
 }
 

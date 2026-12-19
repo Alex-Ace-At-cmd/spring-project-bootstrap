@@ -15,15 +15,24 @@
 
             <nav class="navbar navbar-light bg-light" >
                 <div class="container-fluid">
-                    <a class="navbar-brand">
-                        Navbar
-                    </a>
+
                     <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+                        <span sec:authentication="principal.email"></span>
+
+                        <span th:each="role : ${#authentication.principal.roles}"
+                              th:text="${role.role + ' '}">
+                    </span>
+
+                    </div>
+
+                    <div sec:authorize="isAuthenticated()"
+                         class="d-flex align-items-center gap-3 ms-auto">
 
 
                         <a th:href="@{/user/profile}" class="nav-link">
                             <b>
-                                <span sec:authentication="name" class="btn-outline theme-accent"></span>
+                                <span sec:authentication="name" class="btn-outline theme-accent ms-auto"></span>
                             </b>
                         </a>
 
@@ -32,14 +41,14 @@
                         <form th:action="@{/logout}"
                               method="post"
                               style="display:inline;">
-                            <button type="submit" class="btn btn-info">Logout</button>
+                            <button type="submit" class="btn btn-info ms-auto">Logout</button>
                         </form>
 
                     </div>
                 </div>
             </nav>
 
-            <aside class="col-2 bg-light min-vh-100" >
+            <aside class="text-center col-2 bg-light min-vh-100" >
 
                 <div class="nav nav-pills flex-column">
 
@@ -84,34 +93,33 @@
 
     </ul>
 
-    <form th:action="@{/movies/add}" th:object="${newMovie}" method="post" class="mt-5">
-        <label>Name</label>
-        <input type="text" th:field="*{name}" placeholder="Name">
+    <form th:action="@{/movies/add}" th:object="${newMovie}" method="post"
+          class="text-center mt-5 mx-auto" style="max-width: 400px;">
+        <label class="form-label fw-bold">Name</label>
+        <input type="text" th:field="*{name}" class="form-control" >
         <br><br>
         <span th:if="${#fields.hasErrors('name')}"
               th:errors="*{name}"
               style="color:red"></span>
-        <br><br>
 
-        <label>Year</label>
-        <input type="number" th:field="*{year}" placeholder="Year">
+
+        <label class="form-label fw-bold">Year</label>
+        <input type="number" th:field="*{year}" class="form-control" >
         <br><br>
         <span th:if="${#fields.hasErrors('year')}"
               th:errors="*{year}"
               style="color:red"></span>
-        <br><br>
 
-        <label>Director</label>
-        <input type="text" th:field="*{director}" placeholder="Director">
+
+        <label class="form-label fw-bold">Director</label>
+        <input type="text" th:field="*{director}" class="form-control" >
         <br><br>
         <span th:if="${#fields.hasErrors('director')}"
               th:errors="*{director}"
               style="color:red"></span>
-        <br><br>
 
-        <a th:href="@{/movies}" class="btn btn-outline-info">
-            Go back
-        </a>
+
+
         <button type="submit" class="btn btn-info">Add</button>
 
 

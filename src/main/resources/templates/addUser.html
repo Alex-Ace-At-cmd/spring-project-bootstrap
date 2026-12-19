@@ -10,19 +10,29 @@
 
 <body>
 <div class="container-fluid">
+
     <div class="row">
 
         <nav class="navbar navbar-light bg-light" >
             <div class="container-fluid">
-                <a class="navbar-brand">
-                    Navbar
-                </a>
+
                 <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+                    <span sec:authentication="principal.email"></span>
+
+                    <span th:each="role : ${#authentication.principal.roles}"
+                          th:text="${role.role + ' '}">
+                    </span>
+
+                </div>
+
+                <div sec:authorize="isAuthenticated()"
+                     class="d-flex align-items-center gap-3 ms-auto">
 
 
                     <a th:href="@{/user/profile}" class="nav-link">
                         <b>
-                            <span sec:authentication="name" class="btn-outline theme-accent"></span>
+                            <span sec:authentication="name" class="btn-outline theme-accent ms-auto"></span>
                         </b>
                     </a>
 
@@ -31,14 +41,14 @@
                     <form th:action="@{/logout}"
                           method="post"
                           style="display:inline;">
-                        <button type="submit" class="btn btn-info">Logout</button>
+                        <button type="submit" class="btn btn-info ms-auto">Logout</button>
                     </form>
 
                 </div>
             </div>
         </nav>
 
-        <aside class="col-2 bg-light min-vh-100" >
+        <aside class="text-center col-2 bg-light min-vh-100" >
 
             <div class="nav nav-pills flex-column">
 
@@ -79,53 +89,51 @@
 
             </ul>
 
-        <form th:action="@{/admin/users/add}" th:object="${newUser}" method="post" class="mt-5">
-            <label>Username</label>
-            <input type="text" th:field="*{username}" placeholder="Name">
+        <form th:action="@{/admin/users/add}" th:object="${newUser}" method="post"
+              class="text-center mt-5 mx-auto" style="max-width: 400px;">
+            <label class="form-label fw-bold">Username</label>
+            <input type="text" th:field="*{username}" class="form-control">
             <br><br>
             <span th:if="${#fields.hasErrors('username')}"
                   th:errors="*{username}"
                   style="color:red"></span>
-            <br><br>
 
-            <label>Password</label>
-            <input type="password" th:field="*{password}" placeholder="Password">
+
+            <label class="form-label fw-bold">Password</label>
+            <input type="password" th:field="*{password}" class="form-control">
             <br><br>
             <span th:if="${#fields.hasErrors('password')}"
                   th:errors="*{password}"
                   style="color:red"></span>
-            <br><br>
 
-            <label>Email</label>
-            <input type="email" th:field="*{email}" placeholder="Email">
+            <label class="form-label fw-bold">Email</label>
+            <input type="email" th:field="*{email}" class="form-control">
             <br><br>
             <span th:if="${#fields.hasErrors('email')}"
                   th:errors="*{email}"
                   style="color:red"></span>
-            <br><br>
-
-            <div>
-                <label>Roles:</label>
-                <div th:each="role : ${allRoles}">
-                    <label>
-                        <input type="checkbox"
-                               th:value="${role.id}"
-                               th:field="*{selectedRoleIds}">
 
 
-                        <span th:text="${role.role}"></span>
-                    </label>
-                </div>
+            <label class="form-label fw-bold">Roles:</label>
+            <div th:each="role : ${allRoles}">
+                <label>
+                    <input type="checkbox"
+                           th:value="${role.id}"
+                           th:field="*{selectedRoleIds}">
+
+
+                    <span th:text="${role.role}"></span>
+                </label>
             </div>
 
 
-            <a th:href="@{/admin/users}" class="btn btn-outline-info">
-                Go back
-            </a>
-            <button type="submit" class="btn btn-info">Add</button>
+
+
+            <button type="submit" class="btn btn-info">Add new User</button>
 
         </form>
         </main>
     </div>
+
 </div>
 </body>

@@ -20,7 +20,7 @@
                     <span sec:authentication="principal.email"></span>
 
                     <span th:each="role : ${#authentication.principal.roles}"
-                          th:text="${role.role + ' '}">
+                          th:text="${role.role}">
                     </span>
 
                 </div>
@@ -47,7 +47,7 @@
             </div>
         </nav>
 
-        <aside class="col-2 bg-light min-vh-100" >
+        <aside class="text-center col-2 bg-light min-vh-100" >
 
             <div class="nav nav-pills flex-column">
 
@@ -107,7 +107,7 @@
                         <td>
                             <span th:each="role : ${user.roles}"
                                 class="badge bg-secondary me-1"
-                                th:text="${role.role}">
+                                th:text="${role.role.toString().replaceAll('ROLE_', ' ')}">
                             </span>
                         </td>
                         <td>
@@ -118,7 +118,7 @@
                                     th:data-id="${user.id}"
                                     th:data-username="${user.username}"
                                     th:data-email="${user.email}"
-                                    th:data-roles="${user.roles}">
+                                    th:data-roles="${#strings.listJoin(user.roles.![id], ',')}">
                                 Delete
                             </button>
                         </td>
@@ -130,7 +130,7 @@
                                     th:data-id="${user.id}"
                                     th:data-username="${user.username}"
                                     th:data-email="${user.email}"
-                                    th:data-roles="${user.roles}">
+                                    th:data-roles="${#strings.listJoin(user.roles.![id], ',')}">
                                 Edit
                             </button>
                         </td>
@@ -365,12 +365,12 @@
         const id = button.dataset.id;
         const username = button.dataset.username;
         const email = button.dataset.email;
-        const roles = button.dataset.roles;
-        const roleIds = (button.dataset.roles || '').split(',').filter(Boolean);
+        const roles = (button.dataset.roles || '').split(',').filter(Boolean);
 
         // Заполняем поля модального окна
         document.getElementById('editUserId').value = id;
         document.getElementById('editUsername').value = username;
+        document.getElementById('editPassword').value = '';
         document.getElementById('editEmail').value = email;
         document.querySelectorAll('input[name="selectedRoleIds"]')
             .forEach(checkbox => {
@@ -378,7 +378,7 @@
             });
         document.querySelectorAll('input[name="selectedRoleIds"]')
             .forEach(checkbox => {
-                if (roleIds.includes(checkbox.value)) {
+                if (roles.includes(checkbox.value)) {
                     checkbox.checked = true;
                 }
             });
