@@ -14,15 +14,24 @@
 
         <nav class="navbar navbar-light bg-light" >
             <div class="container-fluid">
-                <a class="navbar-brand">
-                    Navbar
-                </a>
+
                 <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+                    <span sec:authentication="principal.email"></span>
+
+                    <span th:each="role : ${#authentication.principal.roles}"
+                          th:text="${role.role + ' '}">
+                    </span>
+
+                </div>
+
+                <div sec:authorize="isAuthenticated()"
+                     class="d-flex align-items-center gap-3 ms-auto">
 
 
                     <a th:href="@{/user/profile}" class="nav-link">
                         <b>
-                            <span sec:authentication="name" class="btn-outline theme-accent"></span>
+                            <span sec:authentication="name" class="btn-outline theme-accent ms-auto"></span>
                         </b>
                     </a>
 
@@ -31,7 +40,7 @@
                     <form th:action="@{/logout}"
                           method="post"
                           style="display:inline;">
-                        <button type="submit" class="btn btn-info">Logout</button>
+                        <button type="submit" class="btn btn-info ms-auto">Logout</button>
                     </form>
 
                 </div>
@@ -48,7 +57,7 @@
                     Admin
                 </a>
 
-                <a sec:authorize="hasAnyRole('USER')"
+                <a sec:authorize="hasAnyRole('USER','ADMIN')"
                    th:href="@{/user}"
                    class="nav-link">
                     User
@@ -102,11 +111,16 @@
                             </span>
                         </td>
                         <td>
-                            <form th:action="@{/admin/users/delete/{id}(id=${user.id})}" method="post"
-                                  onsubmit="return confirm('Delete this user?');">
-                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                                <button type="submit" class="btn btn-outline-info">Delete</button>
-                            </form>
+                            <button type="button"
+                                    class="btn btn-outline-info"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteUserModal"
+                                    th:data-id="${user.id}"
+                                    th:data-username="${user.username}"
+                                    th:data-email="${user.email}"
+                                    th:data-roles="${user.roles}">
+                                Delete
+                            </button>
                         </td>
                         <td>
                             <button type="button"
@@ -116,13 +130,104 @@
                                     th:data-id="${user.id}"
                                     th:data-username="${user.username}"
                                     th:data-email="${user.email}"
-                                    th:data-role="${user.roles}">
+                                    th:data-roles="${user.roles}">
                                 Edit
                             </button>
                         </td>
                     </tr>
                     </tbody>
                 </table>
+
+            <div class="modal fade" id="deleteUserModal" tabindex="-1">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <form th:action="@{/admin/users/delete}" method="post">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title">Delete user</h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal">
+                                </button>
+                            </div>
+
+                            <div class="modal-body">
+
+
+                                <input type="hidden" id="deleteUserId" name="id">
+
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}"/>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text"
+                                           id="deleteUsername"
+                                           name="username"
+                                           class="form-control" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password"
+                                           id="deletePassword"
+                                           name="password"
+                                           class="form-control" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email"
+                                           id="deleteEmail"
+                                           name="email"
+                                           class="form-control" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Roles:</label>
+
+                                    <div th:each="role : ${allRoles}">
+                                        <div class="form-check">
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   th:value="${role.id}"
+                                                   name="selectedRoleIdsFD" disabled>
+
+                                            <label class="form-check-label"
+                                                   th:text="${role.role}">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+
+                                <button type="submit"
+                                        class="btn btn-info">
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
             <div class="modal fade" id="editUserModal" tabindex="-1">
 
                 <div class="modal-dialog">
@@ -141,10 +246,10 @@
 
                             <div class="modal-body">
 
-                                <!-- ID фильма -->
+
                                 <input type="hidden" id="editUserId" name="id">
 
-                                <!-- CSRF -->
+
                                 <input type="hidden"
                                        th:name="${_csrf.parameterName}"
                                        th:value="${_csrf.token}"/>
@@ -217,6 +322,38 @@
 </div>
 
 <script>
+    const deleteUserModal = document.getElementById('deleteUserModal');
+
+    deleteUserModal.addEventListener('show.bs.modal', function (event) {
+
+        // Кнопка, на которую нажал пользователь
+        const button = event.relatedTarget;
+
+        // Получаем данные фильма
+        const id = button.dataset.id;
+        const username = button.dataset.username;
+        const email = button.dataset.email;
+        const roles = button.dataset.roles;
+
+        // Заполняем поля модального окна
+        document.getElementById('deleteUserId').value = id;
+        document.getElementById('deleteUsername').value = username;
+        document.getElementById('deleteEmail').value = email;
+        document.querySelectorAll('input[name="selectedRoleIdsFD"]')
+            .forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        document.querySelectorAll('input[name="selectedRoleIdsFD"]')
+            .forEach(checkbox => {
+                if (roles.includes(checkbox.value)) {
+                    checkbox.checked = true;
+                }
+            });
+
+    });
+</script>
+
+<script>
     const editUserModal = document.getElementById('editUserModal');
 
     editUserModal.addEventListener('show.bs.modal', function (event) {
@@ -229,6 +366,7 @@
         const username = button.dataset.username;
         const email = button.dataset.email;
         const roles = button.dataset.roles;
+        const roleIds = (button.dataset.roles || '').split(',').filter(Boolean);
 
         // Заполняем поля модального окна
         document.getElementById('editUserId').value = id;
@@ -240,7 +378,7 @@
             });
         document.querySelectorAll('input[name="selectedRoleIds"]')
             .forEach(checkbox => {
-                if (roles.includes(checkbox.value)) {
+                if (roleIds.includes(checkbox.value)) {
                     checkbox.checked = true;
                 }
             });

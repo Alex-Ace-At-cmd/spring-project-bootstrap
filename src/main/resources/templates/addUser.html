@@ -48,7 +48,7 @@
                     Admin
                 </a>
 
-                <a sec:authorize="hasAnyRole('USER')"
+                <a sec:authorize="hasAnyRole('USER','ADMIN')"
                    th:href="@{/user}"
                    class="nav-link">
                     User

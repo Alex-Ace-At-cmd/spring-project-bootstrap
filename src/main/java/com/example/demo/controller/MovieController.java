@@ -50,9 +50,9 @@ public class MovieController {
         return "movies";
     }
 
-    @PostMapping("/movies/delete/{id}")
-    public String deleteMovie(@PathVariable("id") Long id) {
-        movieService.removeMovieById(id);
+    @PostMapping("/movies/delete")
+    public String deleteMovie(Movie movie) {
+        movieService.removeMovieById(movie.getId());
         return "redirect:/movies";
     }
 
@@ -94,14 +94,15 @@ public class MovieController {
 
     @GetMapping("/admin/users")
     public String users(Model model) {
+        model.addAttribute("allRoles",roleService.findAll());
         model.addAttribute("users",userDetailsService.findAllUsers());
         model.addAttribute("newUser", new User());
         return "users";
     }
 
-    @PostMapping("/admin/users/delete/{id}")
-    public String deleteUser(@PathVariable("id") Long id) {
-        userDetailsService.deleteUserById(id);
+    @PostMapping("/admin/users/delete")
+    public String deleteUser(User user) {
+        userDetailsService.deleteUserById(user.getId());
         return "redirect:/admin/users";
     }
 
@@ -155,8 +156,8 @@ public class MovieController {
         return "editUser";
     }
 
-    @PostMapping("/admin/users/edit/")
-    public String updateUser(@Valid  @ModelAttribute("editUser") User form,
+    @PostMapping("/admin/users/edit")
+    public String updateUsers(@Valid  @ModelAttribute("editUser") User form,
                               BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("allRoles", roleService.findAll());
