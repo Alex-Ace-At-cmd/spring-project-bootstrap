@@ -93,25 +93,30 @@
               class="text-center mt-5 mx-auto" style="max-width: 400px;">
             <label class="form-label fw-bold">Username</label>
             <input type="text" th:field="*{username}" class="form-control">
-            <br><br>
             <span th:if="${#fields.hasErrors('username')}"
                   th:errors="*{username}"
                   style="color:red"></span>
+            <br><br>
 
 
             <label class="form-label fw-bold">Password</label>
             <input type="password" th:field="*{password}" class="form-control">
-            <br><br>
+<!--            <div th:errorclass="is-invalid">-->
+<!--                <a class="invalid-feedback">-->
+<!--                    invalid-feedback-->
+<!--                </a>-->
+<!--            </div>-->
             <span th:if="${#fields.hasErrors('password')}"
                   th:errors="*{password}"
                   style="color:red"></span>
+            <br><br>
 
             <label class="form-label fw-bold">Email</label>
             <input type="email" th:field="*{email}" class="form-control">
-            <br><br>
             <span th:if="${#fields.hasErrors('email')}"
                   th:errors="*{email}"
                   style="color:red"></span>
+            <br><br>
 
 
             <label class="form-label fw-bold">Roles:</label>

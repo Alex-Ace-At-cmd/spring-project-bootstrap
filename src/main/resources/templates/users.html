@@ -88,6 +88,11 @@
 
                 </ul>
 
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
                 <table class="table table-striped">
                     <thead>
                     <tr>
@@ -259,7 +264,9 @@
                                     <input type="text"
                                            id="editUsername"
                                            name="username"
-                                           class="form-control">
+                                           class="form-control"
+                                           title="Use only letters, spaces, and hyphens"
+                                           required pattern="[А-Яа-яЁёA-Za-z\s\-]+">
                                 </div>
 
                                 <div class="mb-3">
@@ -267,7 +274,9 @@
                                     <input type="password"
                                            id="editPassword"
                                            name="password"
-                                           class="form-control">
+                                           class="form-control"
+                                        title="Fill in the input field"
+                                        required>
                                 </div>
 
                                 <div class="mb-3">
@@ -275,7 +284,9 @@
                                     <input type="email"
                                            id="editEmail"
                                            name="email"
-                                           class="form-control">
+                                           class="form-control"
+                                        title="Fill in the input field"
+                                        required>
                                 </div>
 
                                 <div class="mb-3">

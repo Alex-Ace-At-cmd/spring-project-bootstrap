@@ -2,6 +2,7 @@ package com.example.demo.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import org.aspectj.lang.annotation.RequiredTypes;
 
 @Entity
 @Table(name = "movies")
@@ -27,7 +28,7 @@ public class Movie {
     @Column(name = "year")
     @NotNull(message = "Fill in the input field")
     @Min(value = 1800, message = "Invalid value")
-    @Max(value = 2050, message = "Invalid value")
+    @Max(value = 2030, message = "Invalid value")
     private Long year;
 
     @Column(name = "director")

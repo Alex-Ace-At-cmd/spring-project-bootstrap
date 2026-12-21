@@ -73,17 +73,16 @@ public class MovieController {
     }
 
 
-    @GetMapping("/movies/editor/{id}")
-    public String editMovie(@PathVariable("id") Long id, Model model) {
-        Movie movie = movieService.getMovie(id);
-        model.addAttribute("editMovie", movie);
-        return "movies";
-    }
 
     @PostMapping("/movies/edit")
     public String updateMovie(@Valid @ModelAttribute("editMovie") Movie movies,
-                              BindingResult bindingResult) {
+                              BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("movies", movieService.getAllMovies());
+
+            String errorMessage = bindingResult.getAllErrors().get(0).getDefaultMessage();
+            model.addAttribute("errorMessage", "Ошибка редактирования: " + errorMessage);
+
             return "movies";
         }
         movieService.updateMovie(movies);
@@ -134,37 +133,21 @@ public class MovieController {
         return "redirect:/admin/users";
     }
 
-    @GetMapping("/admin/users/editor/{id}")
-    public String editUser(@PathVariable("id") Long id, Model model) {
-
-        User user = userDetailsService.findById(id);
-
-        User form = new User();
-
-        form.setId(user.getId());
-        form.setUsername(user.getUsername());
-        form.setEmail(user.getEmail());
-
-        form.setSelectedRoleIds(
-                user.getRoles()
-                        .stream()
-                        .map(Role::getId)
-                        .collect(Collectors.toSet())
-        );
-        model.addAttribute("editUser", form);
-        model.addAttribute("allRoles", roleService.findAll());
-        return "users";
-    }
 
     @PostMapping("/admin/users/edit")
     public String updateUsers(@Valid  @ModelAttribute("editUser") User form,
                               BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("users", userDetailsService.findAllUsers());
             model.addAttribute("allRoles", roleService.findAll());
+
+            String errorMessage = bindingResult.getAllErrors().get(0).getDefaultMessage();
+            model.addAttribute("errorMessage", "Ошибка редактирования: " + errorMessage);
+
             return "users";
         }
         userDetailsService.updateUser(form.getId(), form);
-        return "redirect:/user";
+        return "redirect:/admin/users";
     }
 }
 

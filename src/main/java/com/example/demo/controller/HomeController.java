@@ -41,16 +41,7 @@ public class HomeController {
         return "user";
     }
 
-    @PostMapping("/user/edit")
-    public String updateUser(@Valid @ModelAttribute("editUser") User form,
-                             BindingResult bindingResult, Model model) {
-        if (bindingResult.hasErrors()) {
-            model.addAttribute("allRoles", roleService.findAll());
-            return "editUser";
-        }
-        userDetailsService.updateUser(form.getId(), form);
-        return "redirect:/user";
-    }
+
 
     @GetMapping("/user/profile")
     public String profile(Authentication authentication, Model model) {

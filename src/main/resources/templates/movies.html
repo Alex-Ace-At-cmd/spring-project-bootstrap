@@ -93,6 +93,11 @@
 
         </ul>
 
+        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <span th:text="${errorMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
         <table class="table table-striped mt-10">
             <thead>
                 <tr>
@@ -242,7 +247,9 @@
                                 <input type="text"
                                        id="editMovieName"
                                        name="name"
-                                       class="form-control">
+                                       class="form-control"
+                                       title="Fill in the input field"
+                                       required>
                             </div>
 
                             <div class="mb-3">
@@ -250,7 +257,10 @@
                                 <input type="number"
                                        id="editMovieYear"
                                        name="year"
-                                       class="form-control">
+                                       class="form-control"
+                                       title="Fill in the input field"
+                                       required min="1800" max="2030">
+
                             </div>
 
                             <div class="mb-3">
@@ -258,7 +268,9 @@
                                 <input type="text"
                                        id="editMovieDirector"
                                        name="director"
-                                       class="form-control">
+                                       class="form-control"
+                                       title="Use only letters, spaces, and hyphens"
+                                       required pattern="[А-Яа-яЁёA-Za-z\s\-]+">
                             </div>
 
                         </div>

@@ -97,26 +97,29 @@
           class="text-center mt-5 mx-auto" style="max-width: 400px;">
         <label class="form-label fw-bold">Name</label>
         <input type="text" th:field="*{name}" class="form-control" >
-        <br><br>
+
         <span th:if="${#fields.hasErrors('name')}"
               th:errors="*{name}"
               style="color:red"></span>
+        <br><br>
 
 
         <label class="form-label fw-bold">Year</label>
         <input type="number" th:field="*{year}" class="form-control" >
-        <br><br>
+
         <span th:if="${#fields.hasErrors('year')}"
               th:errors="*{year}"
               style="color:red"></span>
+        <br><br>
 
 
         <label class="form-label fw-bold">Director</label>
         <input type="text" th:field="*{director}" class="form-control" >
-        <br><br>
+
         <span th:if="${#fields.hasErrors('director')}"
               th:errors="*{director}"
               style="color:red"></span>
+        <br><br>
 
 
 
