@@ -115,6 +115,9 @@ public class MovieController {
     @PostMapping("/admin/users/add")
     public String addUser(@Valid @ModelAttribute("newUser") User user,
                            BindingResult bindingResult, Model model) {
+        if (user.getSelectedRoleIds() == null || user.getSelectedRoleIds().isEmpty()) {
+            bindingResult.rejectValue("selectedRoleIds", "error.user", "Please select at least one role");
+        }
         if (bindingResult.hasErrors()) {
             model.addAttribute("allRoles", roleService.findAll());
             return "addUser";
@@ -137,6 +140,9 @@ public class MovieController {
     @PostMapping("/admin/users/edit")
     public String updateUsers(@Valid  @ModelAttribute("editUser") User form,
                               BindingResult bindingResult, Model model) {
+        if (form.getSelectedRoleIds() == null || form.getSelectedRoleIds().isEmpty()) {
+            bindingResult.rejectValue("selectedRoleIds", "error.user", "Please select at least one role");
+        }
         if (bindingResult.hasErrors()) {
             model.addAttribute("users", userDetailsService.findAllUsers());
             model.addAttribute("allRoles", roleService.findAll());

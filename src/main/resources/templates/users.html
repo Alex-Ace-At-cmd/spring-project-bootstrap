@@ -238,7 +238,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
 
-                        <form th:action="@{/admin/users/edit}" method="post">
+                        <form th:action="@{/admin/users/edit}" method="post" onsubmit="return validateRoles(this)">
 
                             <div class="modal-header">
                                 <h5 class="modal-title">Edit user</h5>
@@ -266,7 +266,7 @@
                                            name="username"
                                            class="form-control"
                                            title="Use only letters, spaces, and hyphens"
-                                           required pattern="[А-Яа-яЁёA-Za-z\s\-]+">
+                                           required>
                                 </div>
 
                                 <div class="mb-3">
@@ -275,8 +275,7 @@
                                            id="editPassword"
                                            name="password"
                                            class="form-control"
-                                        title="Fill in the input field"
-                                        required>
+                                        title="Fill in the input field">
                                 </div>
 
                                 <div class="mb-3">
@@ -395,6 +394,19 @@
             });
 
     });
+</script>
+
+<script>
+    function validateRoles(form) {
+        // Ищем все отмеченные чекбоксы ролей внутри отправляемой формы
+        const checkedRoles = form.querySelectorAll('input[name="selectedRoleIds"]:checked');
+
+        if (checkedRoles.length === 0) {
+            alert("Выберите хотя бы одну роль!");
+            return false; // Отменяет отправку формы — модальное окно остаётся открытым!
+        }
+        return true; // Всё ок, отправляем форму на сервер
+    }
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>

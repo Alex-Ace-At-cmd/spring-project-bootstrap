@@ -101,11 +101,6 @@
 
             <label class="form-label fw-bold">Password</label>
             <input type="password" th:field="*{password}" class="form-control">
-<!--            <div th:errorclass="is-invalid">-->
-<!--                <a class="invalid-feedback">-->
-<!--                    invalid-feedback-->
-<!--                </a>-->
-<!--            </div>-->
             <span th:if="${#fields.hasErrors('password')}"
                   th:errors="*{password}"
                   style="color:red"></span>
@@ -130,6 +125,9 @@
                     <span th:text="${role.role}"></span>
                 </label>
             </div>
+            <span th:if="${#fields.hasErrors('selectedRoleIds')}"
+                  th:errors="*{selectedRoleIds}"
+                  style="color:red"></span>
 
 
 
@@ -141,4 +139,7 @@
     </div>
 
 </div>
+
+
+
 </body>
